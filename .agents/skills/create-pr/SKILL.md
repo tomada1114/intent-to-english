@@ -26,15 +26,6 @@ and request confirmation when an operation requires it.
 Every step below ends in either the next step or a stop. A stop is reported with what
 was found and what would clear it; it never becomes a PR with the problem left in it.
 
-## Codex execution surface
-
-In Codex, prefer GitHub MCP when it handles the operation smoothly; the `gh`
-examples below are supported on both hosts. Local Git owns fetch, status, commit
-and push. Discover MCP schemas or use the CLI to list this branch's PR, read its
-existing body, and create/update it. Pass bodies as structured MCP text or CLI
-`--body-file`. Preserve human edits and verify returned head/base and PR state.
-Both paths use existing authentication and preserve the same checks and scope.
-
 ## 1. Preconditions
 
 Gather the state before running anything:

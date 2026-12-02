@@ -2,7 +2,7 @@
 
 This is the secret gate of the pre-commit layer (`.pre-commit-config.yaml`,
 hook id `check-staged`). It runs on `git commit` itself, so it holds for every
-author -- a human, Claude Code, Codex CLI, or any other tool -- rather than only
+author -- a human, Claude Code, or any other tool -- rather than only
 for the agent whose hook configuration happened to be loaded.
 
 The scope is deliberately narrow: a secret-shaped path (`.env`, `secrets/**`,
@@ -96,7 +96,6 @@ SSH_KEY_PREFIX: Final = "id_rsa"
 
 CLAUDE_DIRECTORY: Final = ".claude"
 CLAUDE_LOCAL_SETTINGS_NAME: Final = "settings.local.json"
-CODEX_LOCAL_RULES_PATH: Final = ".codex/rules/local.rules"
 MERGE_HEAD_REF: Final = "MERGE_HEAD"
 GITHEAD_ENV_PREFIX: Final = "GITHEAD_"
 OBJECT_ID: Final = re.compile(r"[0-9a-f]{40}|[0-9a-f]{64}")
@@ -481,10 +480,8 @@ def paths_identical_in(commit: str, paths: Collection[str]) -> set[str]:
 
 
 def _is_personal_settings(path: PurePosixPath) -> bool:
-    # .claude/settings.local.json is gitignored at any depth; the Codex rules
-    # file only at the root.
-    is_claude_local = path.parts[-2:] == (CLAUDE_DIRECTORY, CLAUDE_LOCAL_SETTINGS_NAME)
-    return is_claude_local or path.as_posix() == CODEX_LOCAL_RULES_PATH
+    # .claude/settings.local.json is gitignored at any depth.
+    return path.parts[-2:] == (CLAUDE_DIRECTORY, CLAUDE_LOCAL_SETTINGS_NAME)
 
 
 def _is_under_secrets_directory(path: PurePosixPath) -> bool:

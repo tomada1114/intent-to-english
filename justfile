@@ -381,7 +381,7 @@ clean:
 
 # The pnpm install runs only once pnpm-lock.yaml exists, so a checkout without
 # the frontend's lockfile needs no pnpm.
-# Install dependencies in a Codex-managed linked worktree without rewriting
+# Install dependencies in a linked worktree without rewriting
 # the shared pre-commit hook; install hooks once in the primary checkout.
 worktree-prepare:
     uv sync --all-groups --locked
