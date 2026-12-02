@@ -35,8 +35,8 @@ context — the finders' reads never reach here, only the findings do. Effort co
 much of that runs:
 
 **`medium` is the standing effort, for every branch.** The owner chose it
-over `low`: the implementation is usually an `executor` run at low effort, and a
-one-pass review on top of a low-effort implementation leaves nobody reading the change
+over `low`: the implementation is usually an `executor` run, and a
+one-pass review on top of it leaves nobody reading the change
 with any depth.
 
 | effort   | pipeline                                                                      | when                                                                                                                                                                       |
@@ -127,7 +127,8 @@ pins its own effort, which a per-spawn `model` cannot carry.
 | Design decision (step 8b)  | `architect`                                                                                                                                                                                   |
 
 Implementation, priority research and review fixes are fully specified work with a clear
-pass/fail — the `executor` shape — with a step up below. CI repair
+pass/fail — the `executor` shape — with a step up below. Priority research ranks by the
+written rubric over a backlog-wide digest, and a wide read runs on `executor`. CI repair
 escalates once the same failure survives two attempts in a row: persistent failure is a
 sign the spec (or the fix) needs more judgment, not more mechanical retries. Design
 decisions are `architect` because their spec is genuinely unresolved — deciding an
