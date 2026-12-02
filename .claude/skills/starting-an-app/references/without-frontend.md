@@ -103,8 +103,7 @@ outside `frontend/` but a `.gitignore` line, so they go with these:
 
 ## Worktrees (#25): nothing
 
-`just worktree-prepare`, `shipping-issues`' worktree and preflight scripts, and
-`codex-shipping-issues` run `pnpm install --frozen-lockfile` only when `pnpm-lock.yaml`
+`just worktree-prepare` and `shipping-issues`' worktree and preflight scripts run `pnpm install --frozen-lockfile` only when `pnpm-lock.yaml`
 exists. With it gone they skip pnpm on their own; their prose may keep saying so.
 
 ## Node.js 24 in cloud sessions (#40)

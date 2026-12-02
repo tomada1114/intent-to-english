@@ -107,8 +107,7 @@ its blocker does not itself remove the label. The usual clearing step is the
 `shipping-issues` stale-label sweep: after verifying every named dependency is
 closed, it runs `apply_priority_labels.py --clear-dependency` within that workflow's
 task scope. If no such run follows, whoever lands the blocker clears its dependents'
-stale labels as part of finishing that task. The Codex workflow
-(`codex-shipping-issues`) performs this check after its own merge too.
+stale labels as part of finishing that task.
 
 ## A problem found outside the task
 

@@ -100,7 +100,7 @@ manually managed issue worktree, provision it from the primary checkout under a
 directory outside that checkout:
 
 ```bash
-just worktree-setup 123 codex/123-short-description origin/main "$HOME/.local/state/linked-worktrees" 'just verify'
+just worktree-setup 123 feature/123-short-description origin/main "$HOME/.local/state/linked-worktrees" 'just verify'
 ```
 
 The existing `shipping-issues` provisioner creates the linked worktree, recreates its
@@ -109,7 +109,7 @@ The existing `shipping-issues` provisioner creates the linked worktree, recreate
 baseline. It never copies `.env*`, personal settings, or the primary checkout's `.venv`
 or `node_modules`.
 
-When Codex has already created a linked worktree, run `just worktree-prepare` from
+When a linked worktree already exists, run `just worktree-prepare` from
 that checkout to recreate its locked environment. This runs `uv sync` and, once
 `pnpm-lock.yaml` exists, `pnpm install --frozen-lockfile`; it does not reinstall the
 shared hook. A fresh, independent checkout should use `just install`
@@ -118,7 +118,7 @@ instead.
 Cleanup requires an explicit worktree root and branch. Preview first:
 
 ```bash
-just worktree-clean "$HOME/.local/state/linked-worktrees" codex/123-short-description
+just worktree-clean "$HOME/.local/state/linked-worktrees" feature/123-short-description
 ```
 
 Only after reviewing the paths, apply it with `just worktree-clean-apply` and the same
@@ -126,9 +126,7 @@ arguments. The cleaner delegates to the `shipping-issues` helper, which keeps a 
 unless its exact tip is the head of a merged PR, no PR is open for the branch, and the
 worktree has no uncommitted changes. It does not delete remote branches or bypass those
 checks. Applying cleanup also removes ignored files such as `.venv` and caches; copy
-anything worth keeping before applying. For worktrees whose lifecycle is owned by
-Codex itself and is not visible to `git worktree list`, use Codex's worktree controls
-after checking the work is preserved.
+anything worth keeping before applying.
 
 ## Pull Request Process
 

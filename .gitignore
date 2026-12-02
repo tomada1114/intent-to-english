@@ -47,9 +47,6 @@ e2e/playwright-report/
 .claude/scheduled_tasks.lock
 .claude/worktrees/
 
-# Codex CLI: personal project rules stay local; the rest of .codex/ is shared
-/.codex/rules/local.rules
-
 # Local SQLite databases (INTENT_TO_ENGLISH_DATABASE_URL=sqlite+aiosqlite:///<path>)
 *.db
 # The development database `just backend db-upgrade` and `just backend dev` use
