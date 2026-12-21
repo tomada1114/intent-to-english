@@ -128,7 +128,7 @@ pins its own effort, which a per-spawn `model` cannot carry.
 
 Implementation, priority research and review fixes are fully specified work with a clear
 pass/fail — the `executor` shape — with a step up below. Priority research ranks by the
-written rubric over a backlog-wide digest, and a wide read runs on `executor`. CI repair
+written rubric over a backlog-wide digest. CI repair
 escalates once the same failure survives two attempts in a row: persistent failure is a
 sign the spec (or the fix) needs more judgment, not more mechanical retries. Design
 decisions are `architect` because their spec is genuinely unresolved — deciding an

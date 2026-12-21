@@ -266,8 +266,8 @@ named sub-agent, a step marked for a tier may go to one of four:
 
 | Tier | Takes |
 |---|---|
-| `executor` | a settled spec with a clear pass/fail: implementing it, adding tests, getting a check green, bulk edits; wide detection across many files |
-| `architect` | design judgment, review and bug finding on a bounded scope (a diff, a few files), a foundation, a spec that still has holes |
+| `executor` | a settled spec with a clear pass/fail: implementing it, adding tests, getting a check green, bulk edits |
+| `architect` | design judgment; review and defect detection of any width, from a diff to one lens across the repository (one agent per lens); a foundation; a spec that still has holes |
 | `scout` | read-only, judgment-free research: collecting, enumerating, or answering a fixed question while changing no files |
 | `worker` | single-shot, tool-free writing or checking from a complete brief, such as drafting issue or PR text from findings already verified, or synthesizing several reports pasted into the brief; never a code change |
 
