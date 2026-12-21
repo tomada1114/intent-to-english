@@ -264,7 +264,6 @@ def _install_pre_commit(repo: GitRepo) -> None:
             "PERSONAL_SETTINGS",
             id="nested-claude-local",
         ),
-        pytest.param(".codex/rules/local.rules", "PERSONAL_SETTINGS", id="codex-local"),
     ],
 )
 def test_blocked_path_reason_secret_shaped_path_is_refused(

@@ -6,7 +6,7 @@ description: >
   Use when adding, editing, or reviewing a SKILL.md, running just agents-sync or just
   agents-check, adding a script or test under a skill's scripts/ directory, deciding
   whether new material belongs in AGENTS.md or a new skill, or investigating why a skill
-  never fires in Claude Code or Codex CLI.
+  never fires in Claude Code.
 ---
 
 # Authoring Skills
@@ -18,12 +18,10 @@ which document a change owes (`updating-docs`).
 
 ## The single source of truth
 
-- Author every skill once, under `.agents/skills/<name>/` — the path Codex CLI discovers
-  project skills from. `scripts/sync_agents.py` mirrors that tree into
-  `.claude/skills/`, the only path Claude Code reads.
+- Author every skill once, under `.agents/skills/<name>/`. `scripts/sync_agents.py`
+  mirrors that tree into `.claude/skills/`, the only path Claude Code reads.
 - Both copies are real, committed files. A symlink would work from this checkout but not
-  from a fresh clone on every platform, and Codex follows a linked directory into its
-  own subdirectories, registering a nested `SKILL.md` as a second, nameless skill.
+  from a fresh clone on every platform.
 - Loop: edit the `.agents/` copy, run `just agents-sync`, commit both sides. Never
   hand-edit anything under `.claude/skills/` — the next sync overwrites it silently, and
   a hand edit there drifts from the source it should mirror.
@@ -51,10 +49,8 @@ which document a change owes (`updating-docs`).
 Exactly two keys, `name` and `description`, with `description` written as a folded
 block scalar (`description: >`). Do not add any third key — no `paths`, no `globs`, no
 `allowed-tools`, no `metadata`, no host-specific extension. Claude Code's own `paths`
-field would gate auto-invocation on a glob, but Codex CLI has no such field: it ignores
-an unknown key and matches only on `description`. The same skill would then auto-fire
-on different terms per host, so a portable skill keeps `description` as its one trigger
-surface.
+field would gate auto-invocation on a glob; this repository keeps `description` as each
+skill's one trigger surface.
 
 - `name` is byte-identical to the directory name: lowercase letters, digits, and
   hyphens.
@@ -129,8 +125,8 @@ the sentence that carries the rule — so the rule still reads once the example 
 ## Where a skill lives
 
 A skill lives in `.agents/skills/` (mirrored to `.claude/skills/`), and the template
-commits no plugin marketplace — the same decision the sibling templates made. Codex CLI
-cannot read Claude Code plugins; `just agents-check`, the review of a pull request, and
+commits no plugin marketplace — the same decision the sibling templates made.
+`just agents-check`, the review of a pull request, and
 CI never see a plugin skill; a plugin update changes behavior without a pull request
 unless pinned; and a public template cannot ask its users to trust a personal
 marketplace. A personal marketplace belongs in your own settings (`AGENTS.md`'s

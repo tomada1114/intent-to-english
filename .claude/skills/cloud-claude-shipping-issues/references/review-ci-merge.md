@@ -41,7 +41,7 @@ the comment posted is cleared before step 3, never left for the next run to misr
 
 The branch is reviewed once, locally, before its PR exists
 ([step 4](../SKILL.md#4-review-the-branch)); nothing waits on a review of the PR. This
-run never posts `@codex review`, never replies to or resolves a review thread, and never
+run never requests a review by comment, never replies to or resolves a review thread, and never
 polls the PR for a review. **BACKGROUND:** `shipping-issues`, whose step 4 and its review
 references hold the long form.
 

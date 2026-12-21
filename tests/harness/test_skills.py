@@ -360,7 +360,7 @@ def test_skill_findings_well_formed_skill_passes(make_skill: MakeSkill) -> None:
             id="extra-key",
         ),
         pytest.param(
-            "name: foo\ndescription: >\n  x\nmetadata:\n  platforms: codex\n",
+            "name: foo\ndescription: >\n  x\nmetadata:\n  platforms: claude\n",
             "frontmatter has keys other than name and description: ['metadata']",
             id="nested-extra-key",
         ),

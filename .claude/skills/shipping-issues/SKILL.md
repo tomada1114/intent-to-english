@@ -11,7 +11,7 @@ description: >-
 
 # Shipping Issues (Claude Code)
 
-Claude Code only. In Codex, use `codex-shipping-issues`; do not run this workflow. In a
+Claude Code only. In a
 Claude Code cloud session (`CLAUDE_CODE_REMOTE=true`), use `cloud-claude-shipping-issues`.
 **Done:** branch reviewed, PR merged, issue CLOSED, no gate deleted or weakened.
 
